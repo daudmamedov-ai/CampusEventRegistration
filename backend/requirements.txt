@@ -1,0 +1,13 @@
+
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic
+psycopg[binary]
+pydantic[email]
+pydantic-settings
+PyJWT[crypto]
+pwdlib[argon2]
+pytest
+httpx
+python-dotenv

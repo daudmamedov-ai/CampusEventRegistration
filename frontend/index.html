@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusEvents — Discover Campus Events</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#explore" class="logo">campus<span>events.</span></a>
+
+        <nav class="nav-links">
+            <button class="nav-link active" data-page="explore">Explore Events</button>
+            <button class="nav-link" data-page="registrations">My Registrations</button>
+            <button class="nav-link" data-page="organizer">Organizer</button>
+            <button class="nav-link" data-page="about">About</button>
+        </nav>
+
+        <div class="nav-actions" id="navActions"></div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </header>
+
+    <main>
+        <section id="explorePage" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="eyebrow">YOUR CAMPUS. YOUR COMMUNITY.</span>
+                    <h1>Discover what's<br>happening <span>on campus.</span></h1>
+                    <p>Find exciting events, meet new people, and make your university experience unforgettable.</p>
+                    <button class="btn btn-primary" id="heroExploreBtn">Explore events <span>→</span></button>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-card">
+                        <div class="hero-card-top">
+                            <span>UPCOMING EVENT</span>
+                            <span class="live-dot"></span>
+                        </div>
+                        <div class="hero-icon">✦</div>
+                        <h3>Ideas become<br>real here.</h3>
+                        <p>Connect. Learn. Experience.</p>
+                        <div class="hero-card-bottom">
+                            <span>Campus life starts here</span>
+                            <span>↗</span>
+                        </div>
+                    </div>
+                    <div class="floating-badge">✦ Discover more</div>
+                </div>
+            </div>
+
+            <section class="content-section" id="eventsSection">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">FIND YOUR NEXT EXPERIENCE</span>
+                        <h2>Explore events</h2>
+                        <p>There is always something happening around you.</p>
+                    </div>
+                    <button class="btn btn-outline" id="refreshEvents">↻ Refresh</button>
+                </div>
+
+                <div class="event-toolbar">
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="search" id="eventSearch" placeholder="Search events...">
+                    </div>
+                    <select id="eventSort" class="filter-select">
+                        <option value="date">Soonest first</option>
+                        <option value="date-desc">Latest first</option>
+                        <option value="title">Name A–Z</option>
+                    </select>
+                </div>
+
+                <div class="category-filters" id="categoryFilters">
+                    <button class="category-chip active" data-category="all">All events</button>
+                    <button class="category-chip" data-category="technology">Technology</button>
+                    <button class="category-chip" data-category="academic">Academic</button>
+                    <button class="category-chip" data-category="social">Social</button>
+                    <button class="category-chip" data-category="other">Other</button>
+                </div>
+
+                <div id="eventsContainer" class="events-grid">
+                    <div class="loading-state">Loading events...</div>
+                </div>
+            </section>
+        </section>
+
+        <section id="registrationsPage" class="page">
+            <div class="page-header">
+                <span class="eyebrow">YOUR CAMPUS ACTIVITY</span>
+                <h1>My registrations</h1>
+                <p>Keep track of the events you have joined.</p>
+            </div>
+            <div id="registrationsContainer" class="events-grid"></div>
+        </section>
+
+        <section id="organizerPage" class="page">
+            <div class="page-header organizer-header">
+                <div>
+                    <span class="eyebrow">EVENT MANAGEMENT</span>
+                    <h1>Organizer dashboard</h1>
+                    <p>Create events and manage your campus activities.</p>
+                </div>
+                <button class="btn btn-primary" id="createEventBtn">+ Create event</button>
+            </div>
+
+            <div class="stats-grid" id="organizerStats">
+                <div class="stat-card"><span>My events</span><strong id="statEvents">0</strong></div>
+                <div class="stat-card"><span>Total registrations</span><strong id="statRegistrations">0</strong></div>
+                <div class="stat-card"><span>Upcoming events</span><strong id="statUpcoming">0</strong></div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>My events</h2>
+                    <p>Manage the events you have created.</p>
+                </div>
+            </div>
+            <div id="organizerEventsContainer" class="events-grid"></div>
+        </section>
+
+        <section id="aboutPage" class="page">
+            <div class="page-header">
+                <span class="eyebrow">ABOUT THE PLATFORM</span>
+                <h1>Campus life, <span>connected.</span></h1>
+                <p>CampusEvents makes it easier for students to discover and join university events.</p>
+            </div>
+
+            <div class="features-grid">
+                <article class="feature-card">
+                    <div class="feature-icon">⌕</div>
+                    <h3>Discover events</h3>
+                    <p>Explore campus activities and find events that match your interests.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">✓</div>
+                    <h3>Easy registration</h3>
+                    <p>Register for events and manage your participation in one place.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">▦</div>
+                    <h3>Organizer tools</h3>
+                    <p>Create and manage events, and view your registered attendees.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a href="#explore" class="logo">campus<span>events.</span></a>
+        <p>Connecting students through campus experiences.</p>
+        <span>© 2026 CampusEvents</span>
+    </footer>
+
+    <!-- Authentication modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal">
+            <button class="modal-close" id="closeAuthModal">×</button>
+            <span class="eyebrow">WELCOME TO CAMPUSEVENTS</span>
+            <h2 id="authTitle">Welcome back</h2>
+            <p id="authSubtitle">Log in to continue.</p>
+
+            <form id="authForm">
+                <div class="form-group" id="fullNameGroup">
+                    <label for="authFullName">Full name</label>
+                    <input type="text" id="authFullName" placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label for="authEmail">Email</label>
+                    <input type="email" id="authEmail" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <input type="password" id="authPassword" placeholder="At least 8 characters" required>
+                </div>
+                <p class="form-message" id="authMessage"></p>
+                <button class="btn btn-primary btn-full" type="submit" id="authSubmit">Log in</button>
+            </form>
+
+            <p class="modal-switch" id="switchAuthText">Don't have an account?
+                <button type="button" id="switchAuthBtn">Sign up</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- Create / edit event modal -->
+    <div class="modal-overlay" id="eventModal">
+        <div class="modal modal-wide">
+            <button class="modal-close" id="closeEventModal">×</button>
+            <span class="eyebrow">EVENT MANAGEMENT</span>
+            <h2 id="eventModalTitle">Create an event</h2>
+            <p>Fill in the details of your campus event.</p>
+
+            <form id="eventForm">
+                <div class="form-group">
+                    <label for="eventTitle">Event title</label>
+                    <input type="text" id="eventTitle" maxlength="200" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDescription">Description</label>
+                    <textarea id="eventDescription" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="eventLocation">Location</label>
+                    <input type="text" id="eventLocation" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventStart">Start date and time</label>
+                        <input type="datetime-local" id="eventStart" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventEnd">End date and time</label>
+                        <input type="datetime-local" id="eventEnd" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="eventCapacity">Capacity</label>
+                    <input type="number" id="eventCapacity" min="1" value="50" required>
+                </div>
+                <p class="form-message" id="eventMessage"></p>
+                <button class="btn btn-primary btn-full" type="submit" id="saveEventBtn">Create event</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Event details modal -->
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal modal-wide">
+            <button class="modal-close" id="closeDetailsModal">×</button>
+            <div id="eventDetailsContent"></div>
+        </div>
+    </div>
+
+    <!-- Attendees modal -->
+    <div class="modal-overlay" id="attendeesModal">
+        <div class="modal modal-wide">
+            <button class="modal-close" id="closeAttendeesModal">×</button>
+            <span class="eyebrow">EVENT MANAGEMENT</span>
+            <h2>Attendee list</h2>
+            <div id="attendeesContainer"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/views/explore.js"></script>
+    <script src="js/views/registrations.js"></script>
+    <script src="js/views/organizer.js"></script>
+    <script src="js/views/about.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
