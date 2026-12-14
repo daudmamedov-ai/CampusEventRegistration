@@ -1,5 +1,4 @@
-
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://campuseventregistration-fzjf.onrender.com";
 
 function getToken() {
     return localStorage.getItem("access_token");
