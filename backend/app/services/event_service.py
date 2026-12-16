@@ -7,11 +7,7 @@ from app.models.registration import Registration
 from app.schemas.event import EventCreate, EventUpdate
 
 
-def create_event(
-    db: Session,
-    event_data: EventCreate,
-    organizer_id: int
-):
+def create_event(db: Session, event_data: EventCreate, organizer_id: int):
     new_event = Event(
         **event_data.model_dump(),
         organizer_id=organizer_id
@@ -29,9 +25,7 @@ def get_events(db: Session):
 
 
 def get_event(db: Session, event_id: int):
-    event = db.query(Event).filter(
-        Event.id == event_id
-    ).first()
+    event = db.query(Event).filter(Event.id == event_id).first()
 
     if not event:
         raise HTTPException(
@@ -46,14 +40,15 @@ def update_event(
     db: Session,
     event_id: int,
     organizer_id: int,
-    event_data: EventUpdate
+    event_data: EventUpdate,
+    is_admin: bool = False
 ):
     event = get_event(db, event_id)
 
-    if event.organizer_id != organizer_id:
+    if event.organizer_id != organizer_id and not is_admin:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Only the event organizer can update this event"
+            detail="Only the event organizer or an administrator can update this event"
         )
 
     update_data = event_data.model_dump(exclude_unset=True)
@@ -61,7 +56,7 @@ def update_event(
     for field, value in update_data.items():
         setattr(event, field, value)
 
-    if event.ends_at <= event.starts_at:
+    if event.starts_at and event.ends_at and event.ends_at <= event.starts_at:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="End time must be after start time"
@@ -76,14 +71,15 @@ def update_event(
 def delete_event(
     db: Session,
     event_id: int,
-    organizer_id: int
+    organizer_id: int,
+    is_admin: bool = False
 ):
     event = get_event(db, event_id)
 
-    if event.organizer_id != organizer_id:
+    if event.organizer_id != organizer_id and not is_admin:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Only the event organizer can delete this event"
+            detail="Only the event organizer or an administrator can delete this event"
         )
 
     db.query(Registration).filter(
