@@ -1,6 +1,28 @@
 
 let currentUser = null;
 
+let toastTimeout = null;
+
+// Display notification
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    if (!toast) {
+        console.error("Toast element not found in HTML.");
+        return;
+    }
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimeout);
+
+    toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+}
+
+// Update navigation according to user status
 async function updateNavigation() {
     const container = document.getElementById("navActions");
     const adminLink = document.getElementById("adminNavLink");
@@ -11,6 +33,7 @@ async function updateNavigation() {
         try {
             currentUser = await API.getMe();
         } catch (error) {
+            console.error("Authentication error:", error);
             localStorage.removeItem("access_token");
         }
     }
@@ -46,6 +69,7 @@ async function updateNavigation() {
     }
 }
 
+// Refresh page data
 async function refreshAllViews() {
     await loadEvents();
 
@@ -64,6 +88,7 @@ async function refreshAllViews() {
     }
 }
 
+// Initialize application
 document.addEventListener("DOMContentLoaded", async () => {
     await updateNavigation();
     await loadEvents();
