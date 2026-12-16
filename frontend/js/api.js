@@ -1,3 +1,4 @@
+
 const API_URL = "https://campuseventregistration-fzjf.onrender.com";
 
 function getToken() {
@@ -30,7 +31,11 @@ async function apiRequest(endpoint, options = {}) {
     }
 
     if (!response.ok) {
-        const message = data?.detail || data?.message || `Request failed (${response.status})`;
+        const message =
+            data?.detail ||
+            data?.message ||
+            `Request failed (${response.status})`;
+
         throw new Error(message);
     }
 
@@ -60,6 +65,11 @@ const API = {
         });
     },
 
+    // Получение информации о текущем пользователе
+    getMe() {
+        return apiRequest("/auth/me");
+    },
+
     createEvent(data) {
         return apiRequest("/events/", {
             method: "POST",
@@ -75,7 +85,9 @@ const API = {
     },
 
     deleteEvent(id) {
-        return apiRequest(`/events/${id}`, { method: "DELETE" });
+        return apiRequest(`/events/${id}`, {
+            method: "DELETE"
+        });
     },
 
     createRegistration(eventId) {
@@ -86,7 +98,9 @@ const API = {
     },
 
     cancelRegistration(id) {
-        return apiRequest(`/registrations/${id}`, { method: "DELETE" });
+        return apiRequest(`/registrations/${id}`, {
+            method: "DELETE"
+        });
     },
 
     getMyRegistrations() {
