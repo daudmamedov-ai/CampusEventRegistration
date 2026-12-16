@@ -81,10 +81,10 @@ document.getElementById("authForm").addEventListener("submit", async (event) => 
         showToast("Successfully logged in!");
 
         if (currentUser?.role === "admin") {
-            navigateTo("admin");
-        }
-
-        await refreshAllViews();
+    navigateTo("admin");
+} else {
+    await refreshAllViews();
+}
 
     } catch (error) {
         message.textContent = error.message;

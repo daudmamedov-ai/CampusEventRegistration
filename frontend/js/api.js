@@ -43,31 +43,16 @@ async function apiRequest(endpoint, options = {}) {
 }
 
 const API = {
+    // =========================
+    // EVENTS
+    // =========================
+
     getEvents() {
         return apiRequest("/events/");
     },
 
     getEvent(id) {
         return apiRequest(`/events/${id}`);
-    },
-
-    register(data) {
-        return apiRequest("/auth/register", {
-            method: "POST",
-            body: JSON.stringify(data)
-        });
-    },
-
-    login(data) {
-        return apiRequest("/auth/login", {
-            method: "POST",
-            body: JSON.stringify(data)
-        });
-    },
-
-    // Получение информации о текущем пользователе
-    getMe() {
-        return apiRequest("/auth/me");
     },
 
     createEvent(data) {
@@ -90,10 +75,38 @@ const API = {
         });
     },
 
+    // =========================
+    // AUTHENTICATION
+    // =========================
+
+    register(data) {
+        return apiRequest("/auth/register", {
+            method: "POST",
+            body: JSON.stringify(data)
+        });
+    },
+
+    login(data) {
+        return apiRequest("/auth/login", {
+            method: "POST",
+            body: JSON.stringify(data)
+        });
+    },
+
+    getMe() {
+        return apiRequest("/auth/me");
+    },
+
+    // =========================
+    // REGISTRATIONS
+    // =========================
+
     createRegistration(eventId) {
         return apiRequest("/registrations/", {
             method: "POST",
-            body: JSON.stringify({ event_id: eventId })
+            body: JSON.stringify({
+                event_id: eventId
+            })
         });
     },
 
@@ -109,5 +122,26 @@ const API = {
 
     getAttendees(eventId) {
         return apiRequest(`/events/${eventId}/attendees`);
+    },
+
+    // =========================
+    // ADMIN DASHBOARD
+    // =========================
+
+    getAdminOverview() {
+        return apiRequest("/admin/overview");
+    },
+
+    getAdminUsers() {
+        return apiRequest("/admin/users");
+    },
+
+    updateUserStatus(userId, isActive) {
+        return apiRequest(`/admin/users/${userId}/status`, {
+            method: "PATCH",
+            body: JSON.stringify({
+                is_active: isActive
+            })
+        });
     }
 };
