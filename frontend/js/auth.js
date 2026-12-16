@@ -63,21 +63,29 @@ document.getElementById("authForm").addEventListener("submit", async (event) => 
             showToast("Account created. You can now log in.");
             authMode = "login";
             updateAuthModal();
+
             document.getElementById("authEmail").value = email;
             document.getElementById("authPassword").value = "";
             return;
         }
 
         const result = await API.login({ email, password });
+
         localStorage.setItem("access_token", result.access_token);
 
         closeAuthModal();
         document.getElementById("authForm").reset();
 
-        updateNavigation();
+        await updateNavigation();
+
         showToast("Successfully logged in!");
 
+        if (currentUser?.role === "admin") {
+            navigateTo("admin");
+        }
+
         await refreshAllViews();
+
     } catch (error) {
         message.textContent = error.message;
     } finally {
@@ -87,28 +95,19 @@ document.getElementById("authForm").addEventListener("submit", async (event) => 
 
 function logout() {
     localStorage.removeItem("access_token");
+    currentUser = null;
+
     updateNavigation();
+
     showToast("You have logged out.");
     navigateTo("explore");
     refreshAllViews();
 }
 
-function updateNavigation() {
-    const container = document.getElementById("navActions");
-
-    if (getToken()) {
-        container.innerHTML = `
-            <button class="btn btn-outline" onclick="logout()">Log out</button>
-        `;
-    } else {
-        container.innerHTML = `
-            <button class="btn btn-outline" onclick="openAuthModal('login')">Log in</button>
-            <button class="btn btn-primary" onclick="openAuthModal('register')">Get started</button>
-        `;
-    }
-}
-
 document.getElementById("closeAuthModal").addEventListener("click", closeAuthModal);
+
 document.getElementById("authModal").addEventListener("click", (event) => {
-    if (event.target.id === "authModal") closeAuthModal();
+    if (event.target.id === "authModal") {
+        closeAuthModal();
+    }
 });
